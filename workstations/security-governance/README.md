@@ -1,21 +1,5 @@
 # Security Governance Workstation
 
-## Responsibility
+The connector implementation requires Event Streams SASL over TLS and Cloudant HTTPS with certificate validation. API keys are read only from process environment (or Code Engine secret-to-environment bindings), are not returned by the API, and are not written to activity logs. The dashboard reports connector TLS/authentication checks only after successful backend operations.
 
-Define and verify security requirements that apply across every pipeline workstation.
-
-## Work to implement
-
-- Define least-privilege identities and access boundaries for each stage.
-- Specify approved network paths, TLS requirements, and private connectivity.
-- Define encryption-at-rest and key-management policies.
-- Specify audit events, retention, alerting, and incident-response ownership.
-- Review data classification, handling, and deletion requirements before real data is used.
-
-## Handoff
-
-Publish approved control requirements to ingestion, validation, transformation, and delivery; record verification evidence for each deployment.
-
-## Current status
-
-Task brief only. Security indicators in the frontend are illustrative and do not verify deployed controls.
+The application does not verify IBM Cloud IAM policy scope, private networking, encryption-at-rest or Key Protect configuration, audit/retention settings, or incident-response ownership. It also does not implement end-user login. Deploy the dashboard privately or behind an authenticated gateway, provision least-privilege service credentials, and verify those account-level controls separately before production use.

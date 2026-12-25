@@ -1,25 +1,5 @@
 # Transformation Workstation
 
-## Responsibility
+Accepted arbitrary JSON records retain their original fields under `payload`. The processor normalizes `dataset`/`type`, converts recognized timestamps to UTC, and creates a Cloudant document with a deterministic `_id`, source event identifier, ingestion time, and pipeline version. The deterministic ID supports safe Kafka replay; a conflicting existing document with different content fails instead of being overwritten.
 
-Convert validated input into the documented output format while preserving required business meaning.
-
-## Inputs
-
-- Approved records from the **Validation Workstation**.
-- Versioned mapping and transformation rules.
-
-## Work to implement
-
-- Apply deterministic, versioned mappings and normalization.
-- Handle retries idempotently so a replay does not duplicate output.
-- Capture processing metadata and failures without recording sensitive payloads.
-- Verify transformed output against the destination contract.
-
-## Handoff
-
-Provide contract-valid output and processing metadata to the **Delivery Workstation**.
-
-## Current status
-
-Task brief only. No transformation service or workload is implemented.
+The transformation is generic because no business mapping or destination schema was provided. Add versioned domain mappings and contract checks before relying on it for a specific PBEL dataset.

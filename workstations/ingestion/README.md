@@ -1,25 +1,10 @@
 # Ingestion Workstation
 
-## Responsibility
+The Python API has two explicit input modes:
 
-Receive source events or files and stage them for the pipeline without changing their meaning.
+- **Local file mode** accepts an operator-selected JSON object/array or NDJSON file. Input is sent to the local API and is not sent to IBM Cloud.
+- **IBM Cloud mode** consumes up to `ES_MAX_RECORDS` UTF-8 JSON messages from the configured Event Streams topic using SASL PLAIN over TLS. The operator starts each bounded batch from the dashboard.
 
-## Inputs
+All six Event Streams and Cloudant settings must be present to enable IBM Cloud mode. Partial settings are reported as a configuration error; no built-in records or automatic local fallback are used. Malformed message bytes are surfaced as rejected records without logging message content.
 
-- Approved source system and event/file format.
-- Source identity and connection configuration.
-
-## Work to implement
-
-- Authenticate to the approved source.
-- Receive data over the approved network path and preserve source metadata.
-- Record batch or event identifiers so intake can be traced.
-- Reject or quarantine malformed envelopes without exposing sensitive payloads in logs.
-
-## Handoff
-
-Provide a staged batch and intake metadata to the **Validation Workstation**.
-
-## Current status
-
-Task brief only. No connector or IBM Cloud integration is implemented.
+Kafka offsets are committed only after the whole batch validates and all Cloudant writes succeed. Rejected messages remain available for retry, so persistent invalid data can block offset progress until the source record is fixed. There is not yet a quarantine topic or dead-letter store.
